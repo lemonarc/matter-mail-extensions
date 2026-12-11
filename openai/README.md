@@ -6,10 +6,12 @@ four skills, for the ChatGPT desktop app and Codex on a Mac with Matter Mail ins
 ```
 matter-mail/
   plugin.json          manifest, listing text and review test cases (extensions."com.openai")
-  mcp.json             the local MCP server: server/start.sh, which runs server/bridge.js with Node
-  server/bridge.js     passes MCP messages to Matter Mail on 127.0.0.1:47831; connects with the user's Allow in Matter Mail
+  mcp.json             the local MCP server: server/start.sh, which runs server/matter-mail-bridge
+  server/matter-mail-bridge  signed, notarized universal binary: passes MCP messages to Matter Mail on 127.0.0.1:47831,
+                       connects with the user's Allow in Matter Mail (no Node.js needed)
   skills/              connect (onboarding), inbox-triage, reply-drafts, matter-briefing
   assets/              logo.png (512 px) and icon.png (256 px)
+bridge/                the bridge's source (main.swift, Foundation only) and build.sh (build, sign, notarize)
 test/                  bridge tests against a stand-in Matter Mail (fake-matter-mail.py)
 validate.py            checks the package against OpenAI's documented rules
 package.sh             validate, test, then zip to dist/matter-mail-<version>.zip
@@ -24,12 +26,14 @@ The first time, the plugin has no key. It offers one tool, `connect_matter_mail`
 - If the connection is removed in Matter Mail's settings, the bridge forgets the key and offers `connect_matter_mail` again.
 - `MATTER_MAIL_KEY` and `MATTER_MAIL_PORT` override the key and port for anyone who prefers to set them by hand.
 
-The app side of this isn't built yet; see [APP-SPEC.md](APP-SPEC.md).
+Matter Mail's side (the `/pair` request and the Allow prompt) is in the app from the release after 1.0.13; see [APP-SPEC.md](APP-SPEC.md).
 
 ## Build and test
 
 ```sh
-node --test openai/test/bridge.test.mjs   # 11 tests, needs python3
+SIGN_IDENTITY="Developer ID Application: …" NOTARY_KEY_PATH=… NOTARY_KEY_ID=… NOTARY_ISSUER=… \
+  ./openai/bridge/build.sh                 # universal binary, signed and notarized
+node --test openai/test/bridge.test.mjs   # 11 tests against the binary, needs python3
 ./openai/package.sh                        # validate + test + zip
 ```
 

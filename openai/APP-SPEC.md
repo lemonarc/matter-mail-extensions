@@ -128,7 +128,9 @@ Also in `initialize`, advertise `"tools": { "listChanged": true }`, since the li
   - Don't Allow gives `denied`, and the rate limit kicks in after three
   - a pairing connection's key works on `/mcp` and stops working after Remove
 
-## 4. Later: the bridge as a signed binary
+## 4. Done: the bridge as a signed binary
+
+Built from `bridge/main.swift` by `bridge/build.sh`; the 11 tests pass against it. The notes below were the plan.
 
 The plugin currently needs Node.js 18+. `server/start.sh` finds it in the usual places (Homebrew, nvm, Volta and so on), because apps opened from the Dock get a short `PATH`. Most Codex users have Node, but most ChatGPT users won't.
 

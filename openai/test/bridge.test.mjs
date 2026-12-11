@@ -9,7 +9,7 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const bridgePath = path.join(here, "..", "matter-mail", "server", "bridge.js");
+const bridgePath = path.join(here, "..", "matter-mail", "server", "matter-mail-bridge");
 const port = 47000 + Math.floor(Math.random() * 900);
 const base = `http://127.0.0.1:${port}`;
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "mm-bridge-"));
@@ -41,8 +41,8 @@ async function control(change) {
 }
 
 function startBridge(env = {}) {
-  // MATTER_MAIL_BRIDGE runs another build of the bridge (for example a compiled one) through the same tests.
-  const command = process.env.MATTER_MAIL_BRIDGE ? [process.env.MATTER_MAIL_BRIDGE, []] : [process.execPath, [bridgePath]];
+  // MATTER_MAIL_BRIDGE runs another build of the bridge through the same tests.
+  const command = [process.env.MATTER_MAIL_BRIDGE || bridgePath, []];
   const child = spawn(command[0], command[1], {
     env: {
       PATH: process.env.PATH,

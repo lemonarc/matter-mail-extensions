@@ -4,7 +4,9 @@
     "matter-mail": {
       "type": "stdio",
       "command": "/bin/sh",
-      "args": ["${PLUGIN_ROOT}/server/start.sh"],
+      "args": [
+        "${PLUGIN_ROOT}/server/start.sh"
+      ],
       "cwd": "${PLUGIN_ROOT}"
     }
   }

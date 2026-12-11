@@ -146,6 +146,19 @@ for server_name, server in servers.items():
         cwd = server.get("cwd")
         if cwd and not re.match(r"^(?:\./|\$\{PLUGIN_ROOT\}(?:/|$)|\$\{PLUGIN_DATA\}(?:/|$))", cwd):
             problem(f"mcp.json: {server_name} cwd must be ./, ${{PLUGIN_ROOT}} or ${{PLUGIN_DATA}} rooted")
+        command = "${PLUGIN_ROOT}/server/matter-mail-bridge"
+        if True:
+            binary = os.path.join(root, "server", "matter-mail-bridge")
+            if not os.path.isfile(binary) or not os.access(binary, os.X_OK):
+                problem(f"mcp.json: {command} isn't an executable in the package (run openai/bridge/build.sh)")
+            else:
+                import subprocess
+                archs = subprocess.run(["lipo", "-archs", binary], capture_output=True, text=True).stdout.split()
+                if set(archs) != {"arm64", "x86_64"}:
+                    problem(f"{command}: should be universal (arm64 and x86_64), is {archs}")
+                sig = subprocess.run(["codesign", "-dvv", binary], capture_output=True, text=True).stderr
+                if "Authority=Developer ID Application" not in sig:
+                    problem(f"{command}: isn't signed with a Developer ID (SIGN_IDENTITY=… openai/bridge/build.sh)")
         for arg in server.get("args", []):
             if arg.startswith("${PLUGIN_ROOT}/") and not os.path.isfile(os.path.join(root, arg[len("${PLUGIN_ROOT}/"):])):
                 problem(f"mcp.json: {arg} isn't in the package")

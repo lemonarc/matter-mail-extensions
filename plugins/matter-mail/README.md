@@ -9,6 +9,7 @@ Use your [Matter Mail](https://mattermail.app) mail from Claude Code: read and s
 - Matter Mail for Mac, with **Settings ▸ Integrations ▸ AI assistants** switched on.
 - The key Matter Mail shows there for Claude Code.
 - To draft, send, archive or trash: **Allow drafting and sending** switched on in the same place.
+- Claude Code on the same Mac, and Node.js 18 or later (`node` on your PATH).
 
 ## Install
 
@@ -21,8 +22,10 @@ Claude Code asks for two settings when the plugin is enabled:
 
 | Setting | What to enter |
 | --- | --- |
-| Matter Mail address | `http://127.0.0.1:47831/mcp` on the Mac running Matter Mail (the default). From another device, the remote address shown in Matter Mail's settings. |
-| Matter Mail key | The key shown in Matter Mail's settings. It is kept in your system keychain. |
+| Matter Mail key | The key shown in Matter Mail's settings for Claude Code. It is kept in your system keychain. |
+| Matter Mail port | 47831, unless you changed the port in Matter Mail's settings. |
+
+To use Matter Mail from Claude on another device, use the steps in Matter Mail's settings instead (Claude on the web and phone, or Another computer).
 
 Change them later with `claude plugin configure matter-mail`.
 
@@ -40,8 +43,8 @@ The plugin connects Claude to the MCP server built into Matter Mail. Read tools:
 
 ## What it runs, sends and fetches
 
-- It runs no code of its own: it is a connection setting and three skills (instructions for Claude).
-- Claude talks only to the address you enter, with your key as a Bearer token. By default that is Matter Mail on your own Mac (127.0.0.1), so your mail goes from Matter Mail to Claude and nowhere else.
+- It runs one small script, [`server/bridge.js`](server/bridge.js) (Node, no dependencies), which passes Claude's MCP messages to Matter Mail's server at `127.0.0.1` on your Mac, with your key as a Bearer token, and passes the answers back. It connects to nothing else, writes no files and logs only errors, never mail.
+- Everything else is three skills (instructions for Claude).
 - Mail Claude reads is sent to Anthropic as part of your conversation, like anything else you show Claude.
 - Lemon Arc receives nothing from the plugin.
 

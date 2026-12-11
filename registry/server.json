@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.mattermail/matter-mail",
+  "title": "Matter Mail",
+  "description": "Search, read and triage mail and Matters in Matter Mail for Mac; drafts, and sends you approve.",
+  "version": "1.0.12",
+  "websiteUrl": "https://mattermail.app/mcp",
+  "repository": {
+    "url": "https://github.com/lemonarc/matter-mail-extensions",
+    "source": "github"
+  }
+}

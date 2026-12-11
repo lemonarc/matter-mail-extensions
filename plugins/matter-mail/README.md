@@ -7,9 +7,8 @@ Use your [Matter Mail](https://mattermail.app) mail from Claude Code: read and s
 ## What you need
 
 - Matter Mail for Mac, with **Settings ▸ Integrations ▸ AI assistants** switched on.
-- The key Matter Mail shows there for Claude Code.
+- Matter Mail connected to Claude Code: in the same place, choose **Connect…** next to Claude Code and run the command it copies. Matter Mail makes a key for Claude Code and puts it in that command.
 - To draft, send, archive or trash: **Allow drafting and sending** switched on in the same place.
-- Claude Code on the same Mac, and Node.js 18 or later (`node` on your PATH).
 
 ## Install
 
@@ -18,16 +17,7 @@ claude plugin marketplace add lemonarc/matter-mail-extensions
 claude plugin install matter-mail@matter-mail
 ```
 
-Claude Code asks for two settings when the plugin is enabled:
-
-| Setting | What to enter |
-| --- | --- |
-| Matter Mail key | The key shown in Matter Mail's settings for Claude Code. It is kept in your system keychain. |
-| Matter Mail port | 47831, unless you changed the port in Matter Mail's settings. |
-
-To use Matter Mail from Claude on another device, use the steps in Matter Mail's settings instead (Claude on the web and phone, or Another computer).
-
-Change them later with `claude plugin configure matter-mail`.
+The plugin adds the skills below. The connection itself comes from Matter Mail, so there is nothing to set up in the plugin.
 
 ## Skills
 
@@ -39,12 +29,12 @@ Claude also picks these up on its own when you ask things like "what needs a rep
 
 ## Tools
 
-The plugin connects Claude to the MCP server built into Matter Mail. Read tools: `list_inbox`, `search_mail`, `get_thread`, `list_matters`, `get_matter`. With drafting and sending allowed: `create_draft`, `list_drafts`, `update_draft`, `delete_draft`, `send_email` (always asks you in the app), `archive_thread`, `trash_thread`, `move_to_inbox`.
+The skills use the tools of the MCP server built into Matter Mail. Read tools: `list_inbox`, `search_mail`, `get_thread`, `list_matters`, `get_matter`. With drafting and sending allowed: `create_draft`, `list_drafts`, `update_draft`, `delete_draft`, `send_email` (always asks you in the app), `archive_thread`, `trash_thread`, `move_to_inbox`.
 
 ## What it runs, sends and fetches
 
-- It runs one small script, [`server/bridge.js`](server/bridge.js) (Node, no dependencies), which passes Claude's MCP messages to Matter Mail's server at `127.0.0.1` on your Mac, with your key as a Bearer token, and passes the answers back. It connects to nothing else, writes no files and logs only errors, never mail.
-- Everything else is three skills (instructions for Claude).
+- It runs nothing: it is three skills (instructions for Claude) and this README.
+- Claude reaches your mail only through the connection you add from Matter Mail, which talks to Matter Mail on your own Mac (127.0.0.1) with the key Matter Mail made for Claude Code.
 - Mail Claude reads is sent to Anthropic as part of your conversation, like anything else you show Claude.
 - Lemon Arc receives nothing from the plugin.
 

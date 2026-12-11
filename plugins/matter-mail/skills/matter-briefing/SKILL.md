@@ -18,3 +18,5 @@ For one matter, report:
 4. **Next step** you'd suggest, and offer to draft it (the `reply-drafts` skill).
 
 Quote dates and amounts exactly as the mail gives them. Link threads with the `mattermail://` links the tools return, so the user can open them in the app.
+
+If the Matter Mail tools (`list_inbox`, `get_matter` and so on) aren't available, Matter Mail isn't connected yet: tell the user to open Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants, switch it on, choose Connect… next to Claude Code and run the command it copies, then restart Claude Code. Don't try to reach Matter Mail any other way.

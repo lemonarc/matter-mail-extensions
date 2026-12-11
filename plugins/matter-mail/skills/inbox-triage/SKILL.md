@@ -19,3 +19,5 @@ Work through the user's inbox with the Matter Mail tools. `$ARGUMENTS` may name 
 6. For the "Needs a reply" group, offer to draft replies (the `reply-drafts` skill).
 
 Archive, trash and drafts need "Allow drafting and sending" switched on in Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants. If a tool is missing or refused, tell the user where that switch is rather than retrying.
+
+If the Matter Mail tools (`list_inbox`, `get_matter` and so on) aren't available, Matter Mail isn't connected yet: tell the user to open Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants, switch it on, choose Connect… next to Claude Code and run the command it copies, then restart Claude Code. Don't try to reach Matter Mail any other way.

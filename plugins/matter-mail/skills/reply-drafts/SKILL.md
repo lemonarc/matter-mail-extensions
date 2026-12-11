@@ -18,3 +18,5 @@ Write replies the user can check before anything goes out. `$ARGUMENTS` says whi
 5. Only if the user asks to send: call `send_email` with the same fields. Matter Mail shows the message on the user's screen and waits for them to click Send or Cancel; tell them to look there. Never claim a message was sent unless the tool says so.
 
 Never invent facts, dates, prices or commitments the user hasn't given you. When a reply needs something you don't know, leave a clear placeholder like `[date]` and point it out.
+
+If the Matter Mail tools (`list_inbox`, `get_matter` and so on) aren't available, Matter Mail isn't connected yet: tell the user to open Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants, switch it on, choose Connect… next to Claude Code and run the command it copies, then restart Claude Code. Don't try to reach Matter Mail any other way.

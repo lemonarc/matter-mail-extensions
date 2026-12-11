@@ -1,0 +1,37 @@
+{
+  "name": "matter-mail",
+  "version": "1.0.0",
+  "description": "Read, search and triage your mail in Matter Mail, draft replies, and send with your approval in the app.",
+  "author": {
+    "name": "Lemon Arc",
+    "email": "contact@lemonarc.com",
+    "url": "https://mattermail.app"
+  },
+  "homepage": "https://mattermail.app",
+  "privacyPolicyUrl": "https://mattermail.app/privacy",
+  "repository": "https://github.com/lemonarc/matter-mail-extensions",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "mail",
+    "inbox",
+    "gmail",
+    "matter-mail"
+  ],
+  "userConfig": {
+    "server_url": {
+      "type": "string",
+      "title": "Matter Mail address",
+      "description": "The MCP address shown in Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants. On the Mac running Matter Mail it is http://127.0.0.1:47831/mcp; from another device use the remote address shown there.",
+      "default": "http://127.0.0.1:47831/mcp",
+      "required": true
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Matter Mail key",
+      "description": "The key Matter Mail ▸ Settings ▸ Integrations ▸ AI assistants shows for Claude Code. Stored in your system keychain.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}

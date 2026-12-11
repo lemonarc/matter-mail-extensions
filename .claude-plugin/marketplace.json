@@ -1,0 +1,12 @@
+{
+  "name": "matter-mail",
+  "description": "Extensions for Matter Mail, the email app for iPhone, iPad, Mac and Android.",
+  "owner": { "name": "Lemon Arc", "email": "contact@lemonarc.com" },
+  "plugins": [
+    {
+      "name": "matter-mail",
+      "source": "./plugins/matter-mail",
+      "description": "Read, search and triage your mail in Matter Mail, draft replies, and send with your approval in the app."
+    }
+  ]
+}

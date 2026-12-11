@@ -13,4 +13,8 @@ claude plugin marketplace add lemonarc/matter-mail-extensions
 claude plugin install matter-mail@matter-mail
 ```
 
+## ChatGPT and Codex
+
+[`openai/matter-mail`](openai/matter-mail) is the same plugin for the ChatGPT desktop app and Codex, with Matter Mail's tools built in: the first time, Matter Mail asks you to allow the connection. It needs a version of Matter Mail that can answer that request, which isn't out yet; see [openai/README.md](openai/README.md).
+
 MIT licensed.

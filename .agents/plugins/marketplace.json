@@ -1,0 +1,20 @@
+{
+  "name": "matter-mail",
+  "interface": {
+    "displayName": "Matter Mail"
+  },
+  "plugins": [
+    {
+      "name": "matter-mail",
+      "source": {
+        "source": "local",
+        "path": "./openai/matter-mail"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

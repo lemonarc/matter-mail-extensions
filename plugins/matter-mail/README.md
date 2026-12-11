@@ -1,5 +1,7 @@
 # Matter Mail for Claude
 
+![Matter Mail for Claude: a Claude Code briefing on a Matter, over the Matter Mail Mac app](assets/banner.webp)
+
 Use your [Matter Mail](https://mattermail.app) mail from Claude Code: read and search your inbox, get briefed on your matters, triage what's waiting, and draft replies. Nothing is sent without you: every send opens in Matter Mail and waits for you to click Send.
 
 ## What you need
